@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'resources/**'
+      - 'featured.json'
       - '.gitmodules'
       - '.github/workflows/build.yml'
   workflow_dispatch:
@@ -66,6 +67,15 @@ jobs:
             url = re.sub(r'\.git$', '', url.strip())
             return re.sub(r'^git@github\.com:', 'https://github.com/', url)
 
+          def read_featured():
+            f = Path("featured.json")
+            if not f.exists(): return set()
+            ids = json.loads(f.read_text())
+            if not isinstance(ids, list):
+              raise SystemExit("featured.json must be a JSON array of resource ids")
+            return {str(i) for i in ids}
+
+          featured_ids = read_featured()
           submodule_urls = parse_gitmodules()
           resources = []
 
@@ -98,7 +108,6 @@ jobs:
               author_fallback = "${{ github.repository_owner }}"
 
             s   = lambda k, fb="N/A": str(manifest[k]).strip() if manifest.get(k) not in (None,"") else fb
-            b   = lambda k, fb=False: bool(manifest[k]) if isinstance(manifest.get(k), bool) else fb
             lst = lambda k: [t for t in (manifest.get(k) or [])] if isinstance(manifest.get(k), list) else []
 
             author_name = s("author", author_fallback)
@@ -123,7 +132,7 @@ jobs:
               "description":   s("description"),
               "tags":          lst("tags"),
               "banner":        banner,
-              "featured":      b("featured"),
+              "featured":      entry.name in featured_ids,
               "is_submodule":  is_sub,
               "source_url":    src_url,
               "download_url":  dl_url,
