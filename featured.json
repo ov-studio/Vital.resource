@@ -1,5 +1,6 @@
 [
   "dynamic_sky",
+  "lut_presets",
   "plush_controller",
   "profiler",
   "runcode"
