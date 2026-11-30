@@ -4,7 +4,6 @@ author_url: "https://github.com/ov-studio"
 version: "1.0.2"
 
 tagline: "Execute Lua code directly from the console"
-featured: true
 
 tags:
   - "utility"

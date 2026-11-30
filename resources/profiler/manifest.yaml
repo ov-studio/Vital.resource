@@ -4,7 +4,6 @@ author_url: "https://github.com/ov-studio"
 version: "1.0.5"
 
 tagline: "Live FPS, memory, native and entity stats overlay"
-featured: true
 
 tags:
   - "ui"
