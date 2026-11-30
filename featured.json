@@ -1,5 +1,6 @@
 [
   "plush_controller",
   "profiler",
-  "runcode"
+  "runcode",
+  "test_resource"
 ]
